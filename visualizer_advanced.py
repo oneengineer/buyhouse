@@ -26,43 +26,43 @@ def plot_heatmap_grid(base_params):
     # Define 10 interesting parameter combinations
     configs = [
         {
-            'title': 'Baseline: r=4.41%, rf=3%, θ=30%, n=30',
+            'title': '基准场景: r=4.41%, rf=3%, θ=30%, n=30',
             'r': 0.0441, 'rf': 0.03, 'theta': 0.30, 'n': 30
         },
         {
-            'title': 'High Mortgage Rate: r=6%, rf=3%, θ=30%, n=30',
+            'title': '高房贷利率: r=6%, rf=3%, θ=30%, n=30',
             'r': 0.06, 'rf': 0.03, 'theta': 0.30, 'n': 30
         },
         {
-            'title': 'Low Mortgage Rate: r=3%, rf=3%, θ=30%, n=30',
+            'title': '低房贷利率: r=3%, rf=3%, θ=30%, n=30',
             'r': 0.03, 'rf': 0.03, 'theta': 0.30, 'n': 30
         },
         {
-            'title': 'High Risk-Free Rate: r=4.41%, rf=5%, θ=30%, n=30',
+            'title': '高无风险利率: r=4.41%, rf=5%, θ=30%, n=30',
             'r': 0.0441, 'rf': 0.05, 'theta': 0.30, 'n': 30
         },
         {
-            'title': 'Low Risk-Free Rate: r=4.41%, rf=1%, θ=30%, n=30',
+            'title': '低无风险利率: r=4.41%, rf=1%, θ=30%, n=30',
             'r': 0.0441, 'rf': 0.01, 'theta': 0.30, 'n': 30
         },
         {
-            'title': 'High Down Payment: r=4.41%, rf=3%, θ=50%, n=30',
+            'title': '高首付: r=4.41%, rf=3%, θ=50%, n=30',
             'r': 0.0441, 'rf': 0.03, 'theta': 0.50, 'n': 30
         },
         {
-            'title': 'Low Down Payment: r=4.41%, rf=3%, θ=20%, n=30',
+            'title': '低首付: r=4.41%, rf=3%, θ=20%, n=30',
             'r': 0.0441, 'rf': 0.03, 'theta': 0.20, 'n': 30
         },
         {
-            'title': 'Short Mortgage Term: r=4.41%, rf=3%, θ=30%, n=15',
+            'title': '短贷款期限: r=4.41%, rf=3%, θ=30%, n=15',
             'r': 0.0441, 'rf': 0.03, 'theta': 0.30, 'n': 15
         },
         {
-            'title': 'Rate Spread (r>rf): r=6%, rf=2%, θ=30%, n=30',
+            'title': '利率差 (r>rf): r=6%, rf=2%, θ=30%, n=30',
             'r': 0.06, 'rf': 0.02, 'theta': 0.30, 'n': 30
         },
         {
-            'title': 'Rate Parity (r≈rf): r=3.5%, rf=3.5%, θ=30%, n=30',
+            'title': '利率相等 (r≈rf): r=3.5%, rf=3.5%, θ=30%, n=30',
             'r': 0.035, 'rf': 0.035, 'theta': 0.30, 'n': 30
         }
     ]
@@ -91,7 +91,7 @@ def plot_heatmap_grid(base_params):
                 }
                 try:
                     result = run_analysis(params)
-                    row.append(result['beta_star'])
+                    row.append(result['beta_star_formula'])
                 except:
                     row.append(np.nan)
             z_values.append(row)
@@ -102,18 +102,19 @@ def plot_heatmap_grid(base_params):
         # Add heatmap
         fig.add_trace(go.Heatmap(
             z=z_values,
-            x=[f"{phi:.2f}" for phi in phi_values],
-            y=[f"{alpha*100:.2f}%" for alpha in alpha_values],
-            colorscale='RdYlGn_r',
+            x=phi_values,
+            y=alpha_values * 100,  # Convert to percentage for display
+            colorscale='RdYlGn_r',  # Red (high β*) -> Yellow -> Green (low β*)
             colorbar=dict(title='β*'),
-            name='Heatmap'
+            hovertemplate='φ: %{x:.2f}<br>α: %{y:.2f}%<br>β*: %{z:.3f}<extra></extra>',
+            name='热力图'
         ))
         
         # Add contour lines
         fig.add_trace(go.Contour(
             z=z_values,
-            x=[f"{phi:.2f}" for phi in phi_values],
-            y=[f"{alpha*100:.2f}%" for alpha in alpha_values],
+            x=phi_values,
+            y=alpha_values * 100,
             contours_coloring='lines',
             line_width=2,
             contours=dict(
@@ -125,24 +126,17 @@ def plot_heatmap_grid(base_params):
             ),
             showscale=False,
             hoverinfo='skip',
-            name='Contour'
+            name='等高线'
         ))
-        
-        # Add decision boundary at β*=1.5
-        fig.add_hline(
-            y=2.5,  # Approximate index for α≈1.68%
-            line_dash="dash",
-            line_color="yellow",
-            annotation_text="Typical α≈1.68%",
-            annotation_position="right"
-        )
         
         fig.update_layout(
             title=config['title'],
-            xaxis_title='Holding Period Ratio φ',
-            yaxis_title='Rent-to-Price Ratio α',
+            xaxis_title='持有期比例 φ',
+            yaxis_title='租售比 α (%)',
             height=500,
-            width=700
+            width=700,
+            xaxis=dict(tickformat='.2f'),
+            yaxis=dict(tickformat='.2f')
         )
         
         figures.append(fig)
@@ -166,12 +160,12 @@ def plot_custom_heatmap(base_params, x_var, y_var, show_contour=True):
     
     # Define variable ranges and labels
     var_config = {
-        'phi': {'range': np.linspace(0.1, 1.0, 20), 'label': 'Holding Period Ratio φ', 'format': '{:.2f}'},
-        'alpha': {'range': np.linspace(0.005, 0.05, 20), 'label': 'Rent-to-Price Ratio α', 'format': '{:.3f}'},
-        'theta': {'range': np.linspace(0.2, 0.7, 20), 'label': 'Down Payment Ratio θ', 'format': '{:.2f}'},
-        'mortgage_rate': {'range': np.linspace(0.02, 0.07, 20), 'label': 'Mortgage Rate r', 'format': '{:.3f}'},
-        'risk_free_rate': {'range': np.linspace(0.01, 0.06, 20), 'label': 'Risk-Free Rate rf', 'format': '{:.3f}'},
-        'inflation_rate': {'range': np.linspace(0.0, 0.08, 20), 'label': 'Inflation Rate π', 'format': '{:.3f}'}
+        'phi': {'range': np.linspace(0.1, 1.0, 20), 'label': '持有期比例 φ', 'format': '{:.2f}'},
+        'alpha': {'range': np.linspace(0.005, 0.05, 20), 'label': '租售比 α', 'format': '{:.3f}'},
+        'theta': {'range': np.linspace(0.2, 0.7, 20), 'label': '首付比例 θ', 'format': '{:.2f}'},
+        'mortgage_rate': {'range': np.linspace(0.02, 0.07, 20), 'label': '房贷利率 r', 'format': '{:.3f}'},
+        'risk_free_rate': {'range': np.linspace(0.01, 0.06, 20), 'label': '无风险利率 rf', 'format': '{:.3f}'},
+        'inflation_rate': {'range': np.linspace(0.0, 0.08, 20), 'label': '通胀率 π', 'format': '{:.3f}'}
     }
     
     x_values = var_config[x_var]['range']
@@ -209,7 +203,7 @@ def plot_custom_heatmap(base_params, x_var, y_var, show_contour=True):
             
             try:
                 result = run_analysis(params)
-                row.append(result['beta_star'])
+                row.append(result['beta_star_formula'])
             except:
                 row.append(np.nan)
         z_values.append(row)
@@ -218,15 +212,13 @@ def plot_custom_heatmap(base_params, x_var, y_var, show_contour=True):
     fig = go.Figure()
     
     # Add heatmap
-    x_labels = [var_config[x_var]['format'].format(x) for x in x_values]
-    y_labels = [var_config[y_var]['format'].format(y) for y in y_values]
-    
     fig.add_trace(go.Heatmap(
         z=z_values,
-        x=x_labels,
-        y=y_labels,
+        x=x_values,
+        y=y_values,
         colorscale='RdYlGn_r',
         colorbar=dict(title='β*'),
+        hovertemplate=f'{var_config[x_var]["label"]}: %{{x:.3f}}<br>{var_config[y_var]["label"]}: %{{y:.3f}}<br>β*: %{{z:.3f}}<extra></extra>',
         name='Heatmap'
     ))
     
@@ -234,8 +226,8 @@ def plot_custom_heatmap(base_params, x_var, y_var, show_contour=True):
     if show_contour:
         fig.add_trace(go.Contour(
             z=z_values,
-            x=x_labels,
-            y=y_labels,
+            x=x_values,
+            y=y_values,
             contours_coloring='lines',
             line_width=2,
             contours=dict(
@@ -247,15 +239,17 @@ def plot_custom_heatmap(base_params, x_var, y_var, show_contour=True):
             ),
             showscale=False,
             hoverinfo='skip',
-            name='Contour'
+            name='等高线'
         ))
     
     fig.update_layout(
-        title=f'Custom Heatmap: {var_config[y_var]["label"]} vs {var_config[x_var]["label"]}',
+        title=f'自定义热力图: {var_config[y_var]["label"]} vs {var_config[x_var]["label"]}',
         xaxis_title=var_config[x_var]['label'],
         yaxis_title=var_config[y_var]['label'],
         height=600,
-        width=800
+        width=800,
+        xaxis=dict(tickformat='.3f'),
+        yaxis=dict(tickformat='.3f')
     )
     
     return fig
@@ -284,7 +278,7 @@ def plot_phi_vs_inflation_heatmap(base_params):
             params['inflation_rate'] = pi
             try:
                 result = run_analysis(params)
-                row.append(result['beta_star'])
+                row.append(result['beta_star_formula'])
             except:
                 row.append(np.nan)
         z_values.append(row)
@@ -293,16 +287,17 @@ def plot_phi_vs_inflation_heatmap(base_params):
     
     fig.add_trace(go.Heatmap(
         z=z_values,
-        x=[f"{phi:.2f}" for phi in phi_values],
-        y=[f"{pi*100:.1f}%" for pi in pi_values],
+        x=phi_values,
+        y=pi_values * 100,  # Convert to percentage
         colorscale='RdYlGn_r',
-        colorbar=dict(title='β*')
+        colorbar=dict(title='β*'),
+        hovertemplate='φ: %{x:.2f}<br>π: %{y:.1f}%<br>β*: %{z:.3f}<extra></extra>'
     ))
     
     fig.add_trace(go.Contour(
         z=z_values,
-        x=[f"{phi:.2f}" for phi in phi_values],
-        y=[f"{pi*100:.1f}%" for pi in pi_values],
+        x=phi_values,
+        y=pi_values * 100,
         contours_coloring='lines',
         line_width=2,
         contours=dict(
@@ -317,10 +312,12 @@ def plot_phi_vs_inflation_heatmap(base_params):
     ))
     
     fig.update_layout(
-        title='Impact of Holding Period and Inflation on β*',
-        xaxis_title='Holding Period Ratio φ',
-        yaxis_title='Inflation Rate π',
-        height=600
+        title='持有期和通胀对 β* 的影响',
+        xaxis_title='持有期比例 φ',
+        yaxis_title='通胀率 π (%)',
+        height=600,
+        xaxis=dict(tickformat='.2f'),
+        yaxis=dict(tickformat='.1f')
     )
     
     return fig

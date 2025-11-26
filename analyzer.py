@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+from utils import filter_model_params
 
 class HouseDecisionModel:
     def __init__(self, price, rent_monthly, down_payment_pct, mortgage_rate, risk_free_rate, mortgage_years, phi, inflation_rate=0.0):
@@ -251,7 +252,7 @@ def reverse_calculate(target_beta, fixed_params, solve_for):
             params[solve_for] = x
         
         try:
-            model = HouseDecisionModel(**params)
+            model = HouseDecisionModel(**filter_model_params(params))
             return model.calculate_beta_star() - target_beta
         except Exception as e:
             # Return large value if calculation fails
@@ -313,7 +314,7 @@ def scenario_analysis(base_params, vary_param, param_range):
         elif vary_param in ['mortgage_rate', 'risk_free_rate', 'inflation_rate']:
             params[vary_param] = val
         
-        model = HouseDecisionModel(**params)
+        model = HouseDecisionModel(**filter_model_params(params))
         beta = model.calculate_beta_star()
         results.append((val, beta))
     

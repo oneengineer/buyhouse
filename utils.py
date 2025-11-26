@@ -15,3 +15,12 @@ def format_currency(value):
 def format_percentage(value):
     """Format value as percentage string (e.g., 4.41%)."""
     return f"{value*100:.2f}%"
+
+def filter_model_params(params):
+    """
+    Filter params dictionary to only include valid HouseDecisionModel parameters.
+    Removes 'holding_years' which is calculated from 'phi' in the model.
+    """
+    valid_keys = {'price', 'rent_monthly', 'down_payment_pct', 'mortgage_rate', 
+                  'risk_free_rate', 'mortgage_years', 'phi', 'inflation_rate'}
+    return {k: v for k, v in params.items() if k in valid_keys}

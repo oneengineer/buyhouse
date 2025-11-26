@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" width="1400" height="900">
+  <!-- Title -->
+  <text x="700" y="30" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#333">系统数据流图</text>
+  <text x="700" y="55" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#666">Data Flow Diagram - Buy House Decision Analysis System</text>
+  
+  <!-- Definitions -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#666" />
+    </marker>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="2" dy="2" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Gradient for user -->
+    <linearGradient id="userGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#81C784;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4CAF50;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gradient for display -->
+    <linearGradient id="displayGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#64B5F6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2196F3;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gradient for model -->
+    <linearGradient id="modelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFB74D;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF9800;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gradient for results -->
+    <linearGradient id="resultGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD54F;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFC107;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- User Input -->
+  <ellipse cx="150" cy="200" rx="100" ry="60" fill="url(#userGrad)" stroke="#4CAF50" stroke-width="3" filter="url(#shadow)"/>
+  <text x="150" y="195" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">用户输入</text>
+  <text x="150" y="215" font-family="Arial" font-size="12" text-anchor="middle" fill="white">User Input</text>
+  
+  <!-- Config File -->
+  <rect x="150" y="320" width="200" height="80" rx="5" fill="#e0e0e0" stroke="#757575" stroke-width="2" filter="url(#shadow)"/>
+  <text x="250" y="350" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#333">配置文件</text>
+  <text x="250" y="370" font-family="Courier New" font-size="11" text-anchor="middle" fill="#555">default_params.json</text>
+  <text x="250" y="390" font-family="Arial" font-size="10" text-anchor="middle" fill="#666">预设场景参数</text>
+  
+  <!-- Arrow from User to Config -->
+  <line x1="150" y1="260" x2="200" y2="320" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="160" y="285" font-family="Arial" font-size="10" fill="#666">选择场景</text>
+  
+  <!-- Sidebar Parameters -->
+  <rect x="400" y="150" width="280" height="250" rx="8" fill="#f3e5f5" stroke="#9C27B0" stroke-width="3" filter="url(#shadow)"/>
+  <text x="540" y="180" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#333">侧边栏参数</text>
+  <text x="540" y="200" font-family="Arial" font-size="12" text-anchor="middle" fill="#666">Sidebar Parameters</text>
+  <line x1="420" y1="210" x2="660" y2="210" stroke="#ccc" stroke-width="1"/>
+  
+  <text x="420" y="230" font-family="Arial" font-size="11" fill="#555" font-weight="bold">市场参数:</text>
+  <text x="430" y="248" font-family="Courier New" font-size="10" fill="#666">• 房价 P₀</text>
+  <text x="430" y="263" font-family="Courier New" font-size="10" fill="#666">• 月租金</text>
+  <text x="430" y="278" font-family="Courier New" font-size="10" fill="#666">• 通胀率 π</text>
+  
+  <text x="420" y="300" font-family="Arial" font-size="11" fill="#555" font-weight="bold">贷款参数:</text>
+  <text x="430" y="318" font-family="Courier New" font-size="10" fill="#666">• 首付比例 θ</text>
+  <text x="430" y="333" font-family="Courier New" font-size="10" fill="#666">• 房贷利率 r</text>
+  <text x="430" y="348" font-family="Courier New" font-size="10" fill="#666">• 贷款年限 n</text>
+  
+  <text x="420" y="370" font-family="Arial" font-size="11" fill="#555" font-weight="bold">投资参数:</text>
+  <text x="430" y="388" font-family="Courier New" font-size="10" fill="#666">• 无风险利率 rf / 持有期 φ</text>
+  
+  <!-- Arrows to Sidebar -->
+  <line x1="250" y1="200" x2="400" y2="250" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="310" y="215" font-family="Arial" font-size="10" fill="#666">输入</text>
+  
+  <line x1="350" y1="360" x2="400" y2="320" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="360" y="330" font-family="Arial" font-size="10" fill="#666">加载默认值</text>
+  
+  <!-- Params Dictionary -->
+  <rect x="750" y="200" width="200" height="100" rx="5" fill="#fff9c4" stroke="#FFC107" stroke-width="3" filter="url(#shadow)"/>
+  <text x="850" y="230" font-family="Arial" font-size="15" font-weight="bold" text-anchor="middle" fill="#333">参数字典</text>
+  <text x="850" y="250" font-family="Courier New" font-size="11" text-anchor="middle" fill="#555">params: dict</text>
+  <line x1="760" y1="260" x2="940" y2="260" stroke="#ccc" stroke-width="1"/>
+  <text x="850" y="280" font-family="Arial" font-size="10" text-anchor="middle" fill="#666">统一数据结构</text>
+  
+  <!-- Arrow from Sidebar to Params -->
+  <line x1="680" y1="275" x2="750" y2="250" stroke="#666" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <text x="700" y="255" font-family="Arial" font-size="11" fill="#666" font-weight="bold">收集</text>
+  
+  <!-- HouseDecisionModel -->
+  <rect x="1000" y="150" width="300" height="200" rx="8" fill="url(#modelGrad)" stroke="#FF9800" stroke-width="3" filter="url(#shadow)"/>
+  <text x="1150" y="185" font-family="Arial" font-size="17" font-weight="bold" text-anchor="middle" fill="white">HouseDecisionModel</text>
+  <text x="1150" y="205" font-family="Arial" font-size="12" text-anchor="middle" fill="white">核心计算模型</text>
+  <line x1="1020" y1="215" x2="1280" y2="215" stroke="white" stroke-width="1"/>
+  
+  <text x="1020" y="240" font-family="Arial" font-size="12" fill="white" font-weight="bold">计算过程:</text>
+  <text x="1030" y="260" font-family="Courier New" font-size="10" fill="white">1. 初始化参数</text>
+  <text x="1030" y="278" font-family="Courier New" font-size="10" fill="white">2. 计算派生值 (α, h, g...)</text>
+  <text x="1030" y="296" font-family="Courier New" font-size="10" fill="white">3. β* 公式法 (4项分解)</text>
+  <text x="1030" y="314" font-family="Courier New" font-size="10" fill="white">4. β* 模拟法 (现金流)</text>
+  <text x="1030" y="332" font-family="Courier New" font-size="10" fill="white">5. 返回计算结果</text>
+  
+  <!-- Arrow from Params to Model -->
+  <line x1="950" y1="250" x2="1000" y2="250" stroke="#666" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <text x="960" y="240" font-family="Arial" font-size="11" fill="#666" font-weight="bold">创建</text>
+  
+  <!-- Calculation Results -->
+  <ellipse cx="1150" cy="450" rx="130" ry="70" fill="url(#resultGrad)" stroke="#FFC107" stroke-width="3" filter="url(#shadow)"/>
+  <text x="1150" y="435" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">计算结果</text>
+  <text x="1150" y="455" font-family="Courier New" font-size="11" text-anchor="middle" fill="white">β*_formula</text>
+  <text x="1150" y="472" font-family="Courier New" font-size="11" text-anchor="middle" fill="white">β*_simulation</text>
+  
+  <!-- Arrow from Model to Results -->
+  <line x1="1150" y1="350" x2="1150" y2="380" stroke="#666" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <text x="1170" y="370" font-family="Arial" font-size="11" fill="#666" font-weight="bold">输出</text>
+  
+  <!-- UI Components -->
+  <rect x="500" y="550" width="800" height="180" rx="10" fill="#e1f5e1" stroke="#4CAF50" stroke-width="3" filter="url(#shadow)"/>
+  <text x="900" y="580" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#333">UI 展示组件</text>
+  <line x1="520" y1="590" x2="1280" y2="590" stroke="#ccc" stroke-width="1"/>
+  
+  <!-- UI1: Metrics -->
+  <rect x="530" y="610" width="180" height="100" rx="5" fill="#bbdefb" stroke="#2196F3" stroke-width="2"/>
+  <text x="620" y="635" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">指标卡片</text>
+  <text x="620" y="655" font-family="Arial" font-size="10" text-anchor="middle" fill="#555">• β* 值</text>
+  <text x="620" y="672" font-family="Arial" font-size="10" text-anchor="middle" fill="#555">• 所需增值 %</text>
+  <text x="620" y="689" font-family="Arial" font-size="10" text-anchor="middle" fill="#555">• CAGR</text>
+  <text x="620" y="706" font-family="Arial" font-size="10" text-anchor="middle" fill="#555">• 租售比 α</text>
+  
+  <!-- UI2: Charts -->
+  <rect x="740" y="610" width="180" height="100" rx="5" fill="#c8e6c9" stroke="#4CAF50" stroke-width="2"/>
+  <text x="830" y="635" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">图表展示</text>
+  <text x="830" y="655" font-family="Arial" font-size="10" text-anchor="middle" fill="#555">• 财富对比</text>
+  <text x="830" y="672" font-family="Arial" font-size="10" text-anchor="middle" fill="#555">• 敏感性分析</text>
+  <text x="830" y="689" font-family="Arial" font-size="10" text-anchor="middle" fill="#555">• 热力图</text>
+  <text x="830" y="706" font-family="Arial" font-size="10" text-anchor="middle" fill="#555">• β* 分解</text>
+  
+  <!-- UI3: Recommendation -->
+  <rect x="950" y="610" width="180" height="100" rx="5" fill="#fff9c4" stroke="#FFC107" stroke-width="2"/>
+  <text x="1040" y="635" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">决策建议</text>
+  <text x="1040" y="655" font-family="Arial" font-size="10" text-anchor="middle" fill="#555">• ✅ 建议买房</text>
+  <text x="1040" y="672" font-family="Arial" font-size="10" text-anchor="middle" fill="#555">• ⚠️ 谨慎考虑</text>
+  <text x="1040" y="689" font-family="Arial" font-size="10" text-anchor="middle" fill="#555">• ❌ 建议租房</text>
+  <text x="1040" y="706" font-family="Arial" font-size="10" text-anchor="middle" fill="#555">(基于 β* 值)</text>
+  
+  <!-- Arrows from Results to UI -->
+  <line x1="1100" y1="520" x2="620" y2="610" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="1150" y1="520" x2="830" y2="610" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="1200" y1="520" x2="1040" y2="610" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- Streamlit Display -->
+  <ellipse cx="900" cy="800" rx="150" ry="60" fill="url(#displayGrad)" stroke="#2196F3" stroke-width="3" filter="url(#shadow)"/>
+  <text x="900" y="795" font-family="Arial" font-size="18" font-weight="bold" text-anchor="middle" fill="white">Streamlit 页面</text>
+  <text x="900" y="815" font-family="Arial" font-size="12" text-anchor="middle" fill="white">Web 应用展示</text>
+  
+  <!-- Arrows from UI to Display -->
+  <line x1="620" y1="710" x2="800" y2="760" stroke="#666" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <line x1="830" y1="710" x2="870" y2="740" stroke="#666" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <line x1="1040" y1="710" x2="980" y2="750" stroke="#666" stroke-width="3" marker-end="url(#arrowhead)"/>
+  
+  <!-- Feedback loop back to user -->
+  <path d="M 800 820 Q 400 850 200 300" stroke="#4CAF50" stroke-width="3" fill="none" marker-end="url(#arrowhead)" stroke-dasharray="10,5"/>
+  <text x="480" y="840" font-family="Arial" font-size="11" fill="#4CAF50" font-weight="bold">用户查看结果 / 调整参数</text>
+  
+  <!-- Legend Box -->
+  <rect x="50" y="550" width="380" height="280" rx="10" fill="#fafafa" stroke="#999" stroke-width="2"/>
+  <text x="240" y="580" font-family="Arial" font-size="15" font-weight="bold" text-anchor="middle" fill="#333">数据流说明</text>
+  <line x1="70" y1="590" x2="410" y2="590" stroke="#ccc" stroke-width="1"/>
+  
+  <text x="70" y="615" font-family="Arial" font-size="12" fill="#333" font-weight="bold">数据流向:</text>
+  <text x="80" y="635" font-family="Arial" font-size="11" fill="#555">1. 用户从侧边栏输入参数或选择预设场景</text>
+  <text x="80" y="655" font-family="Arial" font-size="11" fill="#555">2. 参数收集到统一的字典结构 (params)</text>
+  <text x="80" y="675" font-family="Arial" font-size="11" fill="#555">3. 创建 HouseDecisionModel 进行计算</text>
+  <text x="80" y="695" font-family="Arial" font-size="11" fill="#555">4. 返回 β* 计算结果和模拟数据</text>
+  <text x="80" y="715" font-family="Arial" font-size="11" fill="#555">5. 结果分发到不同的 UI 组件展示</text>
+  <text x="80" y="735" font-family="Arial" font-size="11" fill="#555">6. Streamlit 渲染完整页面给用户</text>
+  <text x="80" y="755" font-family="Arial" font-size="11" fill="#555">7. 用户可调整参数触发重新计算</text>
+  
+  <line x1="70" y1="765" x2="410" y2="765" stroke="#ccc" stroke-width="1"/>
+  
+  <text x="70" y="785" font-family="Arial" font-size="12" fill="#333" font-weight="bold">关键特点:</text>
+  <text x="80" y="805" font-family="Arial" font-size="11" fill="#555">• 单向数据流: 输入 → 处理 → 输出</text>
+  <text x="80" y="822" font-family="Arial" font-size="11" fill="#555">• 反馈循环: 用户可实时调整参数</text>
+  
+  <!-- Version info -->
+  <text x="700" y="880" font-family="Arial" font-size="10" text-anchor="middle" fill="#999" font-style="italic">
+    Version 1.0 | 买房决策分析工具数据流 | 2024
+  </text>
+</svg>
+

@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1200" width="1400" height="1200">
+  <!-- Title -->
+  <text x="700" y="30" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#333">β* 计算逻辑流程图</text>
+  <text x="700" y="55" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#666">Beta Star Calculation Logic</text>
+  
+  <!-- Definitions -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#666" />
+    </marker>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="2" dy="2" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Start -->
+  <ellipse cx="700" cy="100" rx="90" ry="40" fill="#e1f5e1" stroke="#4CAF50" stroke-width="2" filter="url(#shadow)"/>
+  <text x="700" y="105" font-family="Arial" font-size="14" text-anchor="middle" fill="#333" font-weight="bold">输入参数</text>
+  
+  <line x1="700" y1="140" x2="700" y2="180" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- Initialize Parameters -->
+  <rect x="550" y="180" width="300" height="100" rx="5" fill="#e3f2fd" stroke="#2196F3" stroke-width="2" filter="url(#shadow)"/>
+  <text x="700" y="205" font-family="Arial" font-size="13" text-anchor="middle" fill="#333" font-weight="bold">初始化模型参数</text>
+  <text x="700" y="225" font-family="Courier New" font-size="11" text-anchor="middle" fill="#555">P₀ (房价), θ (首付), r (房贷利率)</text>
+  <text x="700" y="242" font-family="Courier New" font-size="11" text-anchor="middle" fill="#555">rf (无风险利率), n (年限), φ (持有期)</text>
+  <text x="700" y="259" font-family="Courier New" font-size="11" text-anchor="middle" fill="#555">π (通胀率), 月租金</text>
+  
+  <line x1="700" y1="280" x2="700" y2="320" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- Derived Parameters -->
+  <rect x="550" y="320" width="300" height="80" rx="5" fill="#fff3e0" stroke="#FF9800" stroke-width="2" filter="url(#shadow)"/>
+  <text x="700" y="345" font-family="Arial" font-size="13" text-anchor="middle" fill="#333" font-weight="bold">计算派生参数</text>
+  <text x="700" y="365" font-family="Courier New" font-size="11" text-anchor="middle" fill="#555">α = 年租金 / P₀ (租售比)</text>
+  <text x="700" y="382" font-family="Courier New" font-size="11" text-anchor="middle" fill="#555">h = φ × n (实际持有年数)</text>
+  
+  <line x1="700" y1="400" x2="700" y2="450" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- Method Selection -->
+  <path d="M 700 450 L 800 500 L 700 550 L 600 500 Z" fill="#fff4e1" stroke="#FFC107" stroke-width="3" filter="url(#shadow)"/>
+  <text x="700" y="505" font-family="Arial" font-size="14" text-anchor="middle" fill="#333" font-weight="bold">选择计算方法</text>
+  
+  <!-- Left Branch: Formula Method -->
+  <line x1="600" y1="500" x2="300" y2="500" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="420" y="490" font-family="Arial" font-size="12" fill="#666" font-weight="bold">公式法</text>
+  
+  <!-- Right Branch: Simulation Method -->
+  <line x1="800" y1="500" x2="1100" y2="500" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="980" y="490" font-family="Arial" font-size="12" fill="#666" font-weight="bold">模拟法</text>
+  
+  <!-- LEFT SIDE - Formula Method -->
+  <rect x="50" y="520" width="500" height="50" rx="5" fill="#c8e6c9" stroke="#4CAF50" stroke-width="2" filter="url(#shadow)"/>
+  <text x="300" y="550" font-family="Arial" font-size="14" text-anchor="middle" fill="#333" font-weight="bold">β* 四项分解公式</text>
+  
+  <line x1="300" y1="570" x2="300" y2="600" stroke="#666" stroke-width="2"/>
+  <line x1="120" y1="600" x2="480" y2="600" stroke="#666" stroke-width="2"/>
+  
+  <!-- Term 1 -->
+  <line x1="120" y1="600" x2="120" y2="630" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <rect x="40" y="630" width="160" height="90" rx="5" fill="#ffccbc" stroke="#FF5722" stroke-width="2" filter="url(#shadow)"/>
+  <text x="120" y="655" font-family="Arial" font-size="12" text-anchor="middle" fill="#333" font-weight="bold">Term 1</text>
+  <text x="120" y="673" font-family="Arial" font-size="11" text-anchor="middle" fill="#555">首付机会成本</text>
+  <text x="120" y="693" font-family="Courier New" font-size="10" text-anchor="middle" fill="#666">θ × (1+rf)ʰ</text>
+  <text x="120" y="710" font-family="Arial" font-size="9" text-anchor="middle" fill="#999" font-style="italic">未来价值</text>
+  
+  <!-- Term 2 -->
+  <line x1="240" y1="600" x2="240" y2="630" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <rect x="210" y="630" width="160" height="90" rx="5" fill="#fff9c4" stroke="#FFC107" stroke-width="2" filter="url(#shadow)"/>
+  <text x="290" y="655" font-family="Arial" font-size="12" text-anchor="middle" fill="#333" font-weight="bold">Term 2</text>
+  <text x="290" y="673" font-family="Arial" font-size="11" text-anchor="middle" fill="#555">现金流差额</text>
+  <text x="290" y="693" font-family="Courier New" font-size="10" text-anchor="middle" fill="#666">(g-α) × Aₕ</text>
+  <text x="290" y="710" font-family="Arial" font-size="9" text-anchor="middle" fill="#999" font-style="italic">累积价值</text>
+  
+  <!-- Term 3 -->
+  <line x1="360" y1="600" x2="360" y2="630" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <rect x="380" y="630" width="160" height="90" rx="5" fill="#c5cae9" stroke="#3F51B5" stroke-width="2" filter="url(#shadow)"/>
+  <text x="460" y="655" font-family="Arial" font-size="12" text-anchor="middle" fill="#333" font-weight="bold">Term 3</text>
+  <text x="460" y="673" font-family="Arial" font-size="11" text-anchor="middle" fill="#555">剩余贷款</text>
+  <text x="460" y="693" font-family="Courier New" font-size="10" text-anchor="middle" fill="#666">ρ</text>
+  <text x="460" y="710" font-family="Arial" font-size="9" text-anchor="middle" fill="#999" font-style="italic">占房价比</text>
+  
+  <!-- Term 4 -->
+  <line x1="480" y1="600" x2="480" y2="630" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <rect x="210" y="750" width="160" height="90" rx="5" fill="#b2dfdb" stroke="#009688" stroke-width="2" filter="url(#shadow)"/>
+  <text x="290" y="775" font-family="Arial" font-size="12" text-anchor="middle" fill="#333" font-weight="bold">Term 4</text>
+  <text x="290" y="793" font-family="Arial" font-size="11" text-anchor="middle" fill="#555">后续租房成本</text>
+  <text x="290" y="813" font-family="Courier New" font-size="10" text-anchor="middle" fill="#666">α × Aₙ₋ₕ</text>
+  <text x="290" y="830" font-family="Arial" font-size="9" text-anchor="middle" fill="#999" font-style="italic">剩余期租金</text>
+  
+  <!-- Sum -->
+  <line x1="120" y1="720" x2="120" y2="870" stroke="#666" stroke-width="2"/>
+  <line x1="290" y1="720" x2="290" y2="750" stroke="#666" stroke-width="2"/>
+  <line x1="460" y1="720" x2="460" y2="870" stroke="#666" stroke-width="2"/>
+  <line x1="290" y1="840" x2="290" y2="870" stroke="#666" stroke-width="2"/>
+  <line x1="120" y1="870" x2="460" y2="870" stroke="#666" stroke-width="2"/>
+  <line x1="290" y1="870" x2="290" y2="910" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <rect x="200" y="910" width="180" height="60" rx="5" fill="#90EE90" stroke="#4CAF50" stroke-width="3" filter="url(#shadow)"/>
+  <text x="290" y="935" font-family="Arial" font-size="13" text-anchor="middle" fill="#333" font-weight="bold">β* = Σ Terms</text>
+  <text x="290" y="955" font-family="Courier New" font-size="11" text-anchor="middle" fill="#555">Term1+Term2+Term3+Term4</text>
+  
+  <!-- RIGHT SIDE - Simulation Method -->
+  <rect x="850" y="520" width="500" height="50" rx="5" fill="#e1bee7" stroke="#9C27B0" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1100" y="550" font-family="Arial" font-size="14" text-anchor="middle" fill="#333" font-weight="bold">逐年现金流模拟</text>
+  
+  <line x1="1100" y1="570" x2="1100" y2="610" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- Loop -->
+  <rect x="950" y="610" width="300" height="60" rx="5" fill="#fff3e0" stroke="#FF9800" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1100" y="635" font-family="Arial" font-size="13" text-anchor="middle" fill="#333" font-weight="bold">年度循环 t = 1 to h</text>
+  <text x="1100" y="655" font-family="Courier New" font-size="11" text-anchor="middle" fill="#555">for each year in holding period</text>
+  
+  <line x1="1100" y1="670" x2="1100" y2="700" stroke="#666" stroke-width="2"/>
+  <line x1="950" y1="700" x2="1250" y2="700" stroke="#666" stroke-width="2"/>
+  
+  <!-- Rent Wealth -->
+  <line x1="980" y1="700" x2="980" y2="730" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <rect x="850" y="730" width="260" height="100" rx="5" fill="#bbdefb" stroke="#2196F3" stroke-width="2" filter="url(#shadow)"/>
+  <text x="980" y="755" font-family="Arial" font-size="13" text-anchor="middle" fill="#333" font-weight="bold">租房策略财富</text>
+  <text x="980" y="775" font-family="Courier New" font-size="10" text-anchor="middle" fill="#555">Wealth = Wealth × (1+rf)</text>
+  <text x="980" y="792" font-family="Courier New" font-size="10" text-anchor="middle" fill="#555">+ (月供 - 租金) × 12</text>
+  <text x="980" y="812" font-family="Arial" font-size="9" text-anchor="middle" fill="#999" font-style="italic">投资收益 + 现金流差</text>
+  
+  <!-- Buy Wealth -->
+  <line x1="1220" y1="700" x2="1220" y2="730" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <rect x="1090" y="730" width="260" height="100" rx="5" fill="#f8bbd0" stroke="#E91E63" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1220" y="755" font-family="Arial" font-size="13" text-anchor="middle" fill="#333" font-weight="bold">买房策略财富</text>
+  <text x="1220" y="775" font-family="Courier New" font-size="10" text-anchor="middle" fill="#555">Net Worth = House Value</text>
+  <text x="1220" y="792" font-family="Courier New" font-size="10" text-anchor="middle" fill="#555">- Remaining Loan</text>
+  <text x="1220" y="812" font-family="Arial" font-size="9" text-anchor="middle" fill="#999" font-style="italic">房产净值</text>
+  
+  <!-- Compare -->
+  <line x1="980" y1="830" x2="980" y2="870" stroke="#666" stroke-width="2"/>
+  <line x1="1220" y1="830" x2="1220" y2="870" stroke="#666" stroke-width="2"/>
+  <line x1="980" y1="870" x2="1220" y2="870" stroke="#666" stroke-width="2"/>
+  <line x1="1100" y1="870" x2="1100" y2="910" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <rect x="950" y="910" width="300" height="60" rx="5" fill="#dcedc8" stroke="#8BC34A" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1100" y="935" font-family="Arial" font-size="13" text-anchor="middle" fill="#333" font-weight="bold">最终财富对比</text>
+  <text x="1100" y="955" font-family="Courier New" font-size="11" text-anchor="middle" fill="#555">Wealth_Rent = Wealth_Buy</text>
+  
+  <!-- Result Simulation -->
+  <line x1="1100" y1="970" x2="1100" y2="1010" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <rect x="1000" y="1010" width="200" height="60" rx="5" fill="#87CEEB" stroke="#2196F3" stroke-width="3" filter="url(#shadow)"/>
+  <text x="1100" y="1035" font-family="Arial" font-size="13" text-anchor="middle" fill="#333" font-weight="bold">β*_sim</text>
+  <text x="1100" y="1055" font-family="Courier New" font-size="10" text-anchor="middle" fill="#555">(Wealth_Rent + Loan) / P₀</text>
+  
+  <!-- Merge to Final Result -->
+  <line x1="290" y1="970" x2="290" y2="1040" stroke="#666" stroke-width="2"/>
+  <line x1="1100" y1="1070" x2="1100" y2="1100" stroke="#666" stroke-width="2"/>
+  <line x1="290" y1="1100" x2="1100" y2="1100" stroke="#666" stroke-width="2"/>
+  <line x1="700" y1="1040" x2="700" y2="1100" stroke="#666" stroke-width="2"/>
+  <line x1="700" y1="1100" x2="700" y2="1140" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- Final Result -->
+  <ellipse cx="700" cy="1170" rx="100" ry="40" fill="#FFD700" stroke="#FFA500" stroke-width="3" filter="url(#shadow)"/>
+  <text x="700" y="1170" font-family="Arial" font-size="16" text-anchor="middle" fill="#333" font-weight="bold">输出 β*</text>
+  <text x="700" y="1188" font-family="Arial" font-size="11" text-anchor="middle" fill="#666">盈亏平衡倍数</text>
+  
+  <!-- Info Box -->
+  <rect x="50" y="1020" width="650" height="120" rx="8" fill="#f0f8ff" stroke="#4682B4" stroke-width="2"/>
+  <text x="375" y="1045" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">公式法详解 - 四项分解含义</text>
+  <text x="70" y="1070" font-family="Arial" font-size="11" fill="#555">• Term1: 首付若用于投资的未来价值 (机会成本)</text>
+  <text x="70" y="1090" font-family="Arial" font-size="11" fill="#555">• Term2: 月供与租金差额的累积价值 (g=年化月供率)</text>
+  <text x="70" y="1110" font-family="Arial" font-size="11" fill="#555">• Term3: 卖房时需偿还的剩余贷款 (占房价比)</text>
+  <text x="70" y="1130" font-family="Arial" font-size="11" fill="#555">• Term4: 卖房后到期满期间的租房成本现值</text>
+</svg>
+
