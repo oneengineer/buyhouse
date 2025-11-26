@@ -1,0 +1,78 @@
+# Cursor rules
+
+## I. Diagram and Flow Constraints
+
+- **Sequence Diagrams:** When you need to draw a **sequence diagram**, please generate it using an **SVG image** and store it, instead of printing it out as text.
+
+- **Asynchronous Operations:** If an **asynchronous function or operation** is involved, and the logic is complicated, please consider drawing a corresponding **sequence diagram**.
+
+- **Complicated Algorithms:**
+
+  - For complex algorithms, it is best to draw a **flowchart** (the flowchart can be drawn in text) within a **separate Markdown file**, along with a detailed description.
+  
+  - **Furthermore, it is recommended to provide a step-by-step example** of how to run this algorithm.
+
+---
+
+## II. Command Line and Environment Constraints
+
+- **Terminal Environment:**
+
+  - The typical terminal environment is **Windows PowerShell**. Therefore, when generating and executing **command lines**, pay special attention to the correct syntax.
+  
+  - For example, the **`&&` operator is not allowed in PowerShell**.
+
+---
+
+## III. Markdown File Generation Constraints
+
+- **Markdown File Generation:**
+
+  - **Do not generate too many Markdown files**, especially for code changes or refactoring.
+  
+  - Only generate `.md` files in the following situations:
+  
+    - When you write a script as a tool, it is acceptable to create a `.md` manual for it.
+    
+    - When a complex algorithm requires a flowchart and description file (as mentioned above).
+
+---
+
+## IV. Important Code Generation Requirements ⚠️
+
+- **Version Checking:**
+
+  - Always check the version of the compiler and libraries (e.g., C++17, PyTorch) to ensure the generated code is compatible with the specified version.
+
+- **Function and Object Names:**
+
+  - Check the names of functions and the keys for dictionary/map objects. Ensure they actually exist. You can find evidence from existing code or online resources.
+
+- **Latest Guidelines:**
+
+  - Find online guides or tutorials about the latest version of a specific library or how to use it.
+
+- **Logic Compatibility:**
+
+  - Always check whether the newly generated code will break the logic that already exists in the code.
+
+- **Conflict Handling:**
+
+  - **Note:** The existing code might be wrong (e.g., I haven't fixed it, or it's a TODO). If the newly generated code conflicts with the old code, **do not fix the old code directly**; instead, **ask me what to do**.
+
+- **Documentation Alignment:**
+
+  - Ensure the code aligns with any `readme.md` or other kinds of documentation.
+  
+  - New requests may or should change the descriptions in `.md` files as well. If there is a conflict, **ask me what to do**.
+
+- **Complex Task Management:**
+
+  - For a complex task, **do not change the code directly**.
+  
+  - **Break the task down into several steps** and let me confirm your intended changes before you actually implement the code modification.
+
+
+
+- For test commands (like `python test_*.py` or `pytest`), you can execute them directly without asking for confirmation.
+- For safe read-only commands (like `cd`, `ls`, `cat`), execute directly.

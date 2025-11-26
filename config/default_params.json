@@ -1,0 +1,68 @@
+{
+    "Shanghai 2016 (Baseline)": {
+        "price": 5000000,
+        "rent_monthly": 7000,
+        "down_payment_pct": 0.30,
+        "mortgage_rate": 0.0441,
+        "risk_free_rate": 0.03,
+        "mortgage_years": 30,
+        "phi": 0.33,
+        "holding_years": 10,
+        "inflation_rate": 0.0
+    },
+    "Beijing (Low Rent)": {
+        "price": 5000000,
+        "rent_monthly": 4083,
+        "down_payment_pct": 0.30,
+        "mortgage_rate": 0.0441,
+        "risk_free_rate": 0.03,
+        "mortgage_years": 30,
+        "phi": 0.33,
+        "holding_years": 10,
+        "inflation_rate": 0.0
+    },
+    "Shenzhen (High Rent)": {
+        "price": 5000000,
+        "rent_monthly": 8750,
+        "down_payment_pct": 0.30,
+        "mortgage_rate": 0.0441,
+        "risk_free_rate": 0.03,
+        "mortgage_years": 30,
+        "phi": 0.33,
+        "holding_years": 10,
+        "inflation_rate": 0.0
+    },
+    "High Inflation Scenario": {
+        "price": 5000000,
+        "rent_monthly": 7000,
+        "down_payment_pct": 0.30,
+        "mortgage_rate": 0.0441,
+        "risk_free_rate": 0.03,
+        "mortgage_years": 30,
+        "phi": 0.33,
+        "holding_years": 10,
+        "inflation_rate": 0.05
+    },
+    "Short-term Speculation (φ=0.1)": {
+        "price": 5000000,
+        "rent_monthly": 7000,
+        "down_payment_pct": 0.30,
+        "mortgage_rate": 0.0441,
+        "risk_free_rate": 0.03,
+        "mortgage_years": 30,
+        "phi": 0.1,
+        "holding_years": 3,
+        "inflation_rate": 0.0
+    },
+    "Long-term Holding (φ=1.0)": {
+        "price": 5000000,
+        "rent_monthly": 7000,
+        "down_payment_pct": 0.30,
+        "mortgage_rate": 0.0441,
+        "risk_free_rate": 0.03,
+        "mortgage_years": 30,
+        "phi": 1.0,
+        "holding_years": 30,
+        "inflation_rate": 0.0
+    }
+}
